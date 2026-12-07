@@ -1,6 +1,4 @@
 import {createSupabaseServerClient} from "../lib/supabase-server";
-import Image from "next/image";
-import LInk from "next/link";
 import ProgramCard from "./ProgramCard";
 
 type Program = {

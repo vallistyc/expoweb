@@ -91,7 +91,7 @@ function columnName(index: number) {
   return name;
 }
 
-export function createXlsx(headers: string[], rows: unknown[][]) {
+export function createXlsx(headers: string[], rows: unknown[][], sheetName = "Pemetaan Rumpun Ilmu") {
   const sheetRows = [headers, ...rows].map((row, rowIndex) => {
     const cells = row.map((value, columnIndex) => {
       const reference = `${columnName(columnIndex)}${rowIndex + 1}`;
@@ -111,7 +111,7 @@ export function createXlsx(headers: string[], rows: unknown[][]) {
     },
     {
       name: "xl/workbook.xml",
-      content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Pemetaan Rumpun Ilmu" sheetId="1" r:id="rId1"/></sheets></workbook>',
+      content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${escapeXml(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
     },
     {
       name: "xl/_rels/workbook.xml.rels",

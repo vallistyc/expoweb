@@ -1,4 +1,5 @@
 import { getPemetaanSupabaseConfig, supabaseHeaders, supabaseTableUrl } from "@/app/lib/supabase-server";
+import { isLocked, LOCK_MESSAGE } from "@/app/lib/feature-locks";
 
 function jsonError(error: string, status: number) {
   return Response.json({ error }, { status });
@@ -23,6 +24,7 @@ function isUniqueViolation(body: string) {
 }
 
 export async function POST(request: Request) {
+  if (await isLocked("daftar_konsentrasi")) return jsonError(LOCK_MESSAGE, 423);
   const config = getPemetaanSupabaseConfig();
   if (!config) {
     return jsonError("Koneksi Supabase belum dikonfigurasi dengan benar.", 500);

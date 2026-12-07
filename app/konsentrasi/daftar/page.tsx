@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { useFeatureLock } from "../../lib/use-feature-lock";
+import FeatureLocked from "../../component/feature-locked";
 
 export default function DaftarKonsentrasi() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -12,6 +14,7 @@ export default function DaftarKonsentrasi() {
   const [optionsLoaded, setOptionsLoaded] = useState(false);
   const [rumpun1, setRumpun1] = useState("");
   const [rumpun2, setRumpun2] = useState("");
+  const lock = useFeatureLock("daftar_konsentrasi");
 
   useEffect(() => {
     let active = true;
@@ -63,6 +66,13 @@ export default function DaftarKonsentrasi() {
       setError("Koneksi bermasalah. Periksa internet lalu coba lagi.");
       setIsSubmitting(false);
     }
+  }
+
+  if (lock === "locked") {
+    return <FeatureLocked tone="cream" />;
+  }
+  if (lock === "loading") {
+    return <main className="grid min-h-svh place-items-center bg-[#f4ecdc] px-4 text-[#655b51]">Memuat…</main>;
   }
 
   if (isSubmitting) {

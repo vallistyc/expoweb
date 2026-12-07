@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 import "../hero.css";
 
@@ -33,7 +34,6 @@ function Layer({ className, src, srcMobile, shift, shiftX, eager }: LayerProps) 
   return (
     <picture style={{ display: "contents" }}>
       {srcMobile && <source media="(max-width: 767px)" srcSet={srcMobile} />}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt=""
@@ -55,6 +55,20 @@ export default function Hero() {
     // BottomCenter: kaki karakter menempel di tepi bawah kanvas, jadi pas di permukaan batu
     layout: new Layout({ fit: Fit.Contain, alignment: Alignment.BottomCenter }),
   });
+
+  const [guidebookUrl, setGuidebookUrl] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/guidebook", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (active) setGuidebookUrl(data?.url ?? null);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="hero-scroll">
@@ -111,9 +125,11 @@ export default function Hero() {
             <div className="title__box">
               <h1 className="title__h1 leading-loose">EXCAMP</h1>
               <p className="title__sub">THE NEW BEGINNING</p>
-              <a className="title__cta bg-[#1E1608] text-[#F0C77C]  hover:bg-[#F0C77C] hover:text-[#1E1608] transition-ease-in-out duration-300" href="#about">
-                LOG IN
-              </a>
+              {guidebookUrl && (
+                <a className="title__cta bg-[#1E1608] text-[#F0C77C]  hover:bg-[#F0C77C] hover:text-[#1E1608] transition-ease-in-out duration-300" href={guidebookUrl} target="_blank" rel="noopener noreferrer">
+                  Download Guidebook
+                </a>
+              )}
             </div>
           </div>
         </div>

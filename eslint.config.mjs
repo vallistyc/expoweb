@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Folder referensi (kode acuan pihak ketiga, bukan bagian aplikasi) — jangan di-lint.
+    "web-referensi/**",
   ]),
 ]);
 

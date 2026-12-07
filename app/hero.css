@@ -371,37 +371,48 @@
   }
 }
 @media (min-width: 1024px) {
+  .title {
+    top: 37%; /* turun lagi sedikit */
+  }
   .title__box {
-    width: 32rem;
+    width: 22rem; /* judul lebih kecil di layar besar */
   }
   .rock {
-    width: 50%;
+    width: 40%;
+    max-width: 26rem; /* karakter/batu tidak membesar mengikuti lebar */
   }
-  /* SETEL: posisi dan ukuran tiap landscape di laptop */
+  /* SETEL: posisi tiap landscape di laptop — digeser ke bawah (--land-y negatif) */
   .land--4 {
     --land-x: 0%;
-    --land-y: 0%;
+    --land-y: -8%;
     --land-w: 100%;
   }
   .land--3 {
     --land-x: 0%;
-    --land-y: 0%;
+    --land-y: -8%;
     --land-w: 100%;
   }
   .land--2 {
     --land-x: 0%;
-    --land-y: 0%;
+    --land-y: -8%;
     --land-w: 100%;
   }
   .land--1 {
     --land-x: 0%;
-    --land-y: 0%;
+    --land-y: -8%;
     --land-w: 100%;
   }
 }
 @media (min-width: 1280px) {
+  .title {
+    top: 35%;
+  }
+  .title__box {
+    width: 24rem;
+  }
   .rock {
-    width: 39%;
+    width: 32%;
+    max-width: 24rem;
   }
 }
 

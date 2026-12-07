@@ -44,14 +44,16 @@
   align-items: flex-start;
   justify-content: center;
   max-width: 900px;
-  padding-top: 0;
+  /* turun proporsional (12% lebar stage) → ujung flag selalu di bawah cave */
+  margin-top: 12cqw;
 }
 
 .pilar-section__flag-stage {
   position: relative;
   z-index: 2;
   width: min(100%, 900px);
-  margin: 30px auto 0;
+  margin: clamp(1rem, 4vw, 3rem) auto 0;
+  container-type: inline-size; /* cqw = 1% lebar stage; proporsional di semua ukuran */
 }
 
 .pilar-section__flag-overlay {
@@ -59,8 +61,9 @@
   z-index: 2;
   top: 0;
   left: 50%;
-  width: min(100%, 850px);
-  height: auto;
+  /* diperlebar agar menutupi tepi flag; dibatasi 100vw supaya tak memicu scroll horizontal */
+  width: min(100vw, 960px);
+  aspect-ratio: 2 / 1; /* tinggi cave proporsional terhadap lebarnya */
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -291,7 +294,8 @@
   }
 
   .pilar-section__flags {
-    margin: -150px auto 0;
+    /* tetap proporsional; sedikit lebih kecil drop-nya di layar besar */
+    margin-top: 10cqw;
   }
 
   .flag {

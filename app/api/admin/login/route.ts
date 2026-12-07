@@ -7,6 +7,7 @@ import {
 } from "@/app/lib/admin-session";
 import { getSupabaseServerConfig, supabaseHeaders } from "@/app/lib/supabase-server";
 import { isSameOriginRequest } from "@/app/lib/require-admin";
+import { writeAudit } from "@/app/lib/audit";
 
 export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) {
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Masukkan username dan password." }, { status: 400 });
   }
   if (!verifyAdminCredentials(body.username, body.password)) {
+    await writeAudit({ action: "login_failed", entity: "auth", summary: `Percobaan login gagal (username: ${body.username})`, request });
     return NextResponse.json({ error: "Username atau password salah." }, { status: 401 });
   }
 
@@ -62,5 +64,6 @@ export async function POST(request: Request) {
     path: "/",
     maxAge: session.maxAge,
   });
+  await writeAudit({ action: "login", entity: "auth", summary: "Login admin berhasil", request });
   return response;
 }

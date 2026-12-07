@@ -4,29 +4,121 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+
+const iconClass = "size-4 shrink-0";
+const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, viewBox: "0 0 24 24" } as const;
+
+const ICONS: Record<string, ReactNode> = {
+  beranda: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9" />
+    </svg>
+  ),
+  informasi: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 5h13v14H4zM17 8h3v11H6M7 9h7M7 12h7M7 15h5" />
+    </svg>
+  ),
+  program: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5" />
+    </svg>
+  ),
+  menu: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+    </svg>
+  ),
+};
+
+const CHILD_ICONS: Record<string, ReactNode> = {
+  list: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+    </svg>
+  ),
+  book: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 3v18" />
+    </svg>
+  ),
+  pencil: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+  ),
+  bulb: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 3Z" />
+    </svg>
+  ),
+  briefcase: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16v13H4zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+    </svg>
+  ),
+  presentation: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M2 3h20M4 3v9h16V3M12 12v5M8 21l4-4 4 4" />
+    </svg>
+  ),
+  userPlus: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6" />
+    </svg>
+  ),
+  checkSquare: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />
+    </svg>
+  ),
+  filePlus: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9 15h6" />
+    </svg>
+  ),
+  award: (
+    <svg aria-hidden="true" className={iconClass} {...stroke}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8.5 13.5 7 22l5-3 5 3-1.5-8.5" />
+    </svg>
+  ),
+};
 
 type NavItem = {
   href: string;
   label: string;
-  children?: { href: string; label: string }[];
+  icon?: ReactNode;
+  children?: { href: string; label: string; icon: ReactNode }[];
 };
 
 const navItems = [
-  { href: "/", label: "Beranda" },
-  { href: "/articles", label: "Pusat Informasi" },
+  { href: "/", label: "Beranda", icon: ICONS.beranda },
+  { href: "/articles", label: "Pusat Informasi", icon: ICONS.informasi },
   {
     href: "/program",
     label: "Program",
+    icon: ICONS.program,
     children: [
-      { href: "/program", label: "Semua Program" },
-      { href: "/program/kelas-konsentrasi", label: "Kelas Konsentrasi" },
-      { href: "/program/try-out-snbt", label: "Try Out SNBT" },
-      { href: "/program/kelas-motivasi", label: "Kelas Motivasi" },
-      { href: "/program/mini-job-fair", label: "Mini Job Fair" },
-      { href: "/program/seminar-bisnis", label: "Seminar Bisnis" },
+      { href: "/program", label: "Semua Program", icon: CHILD_ICONS.list },
+      { href: "/program/kelas-konsentrasi", label: "Kelas Konsentrasi", icon: CHILD_ICONS.book },
+      { href: "/program/try-out-snbt", label: "Try Out SNBT", icon: CHILD_ICONS.pencil },
+      { href: "/program/kelas-motivasi", label: "Kelas Motivasi", icon: CHILD_ICONS.bulb },
+      { href: "/program/mini-job-fair", label: "Mini Job Fair", icon: CHILD_ICONS.briefcase },
+      { href: "/program/seminar-bisnis", label: "Seminar Bisnis", icon: CHILD_ICONS.presentation },
     ],
   },
-  { href: "#kontak", label: "Kontak" },
+  {
+    href: "/akses-cepat",
+    label: "Menu",
+    icon: ICONS.menu,
+    children: [
+      { href: "/konsentrasi/daftar", label: "Daftar Kelas Konsentrasi", icon: CHILD_ICONS.userPlus },
+      { href: "/konsentrasi", label: "Cek Hasil Kelas Konsentrasi", icon: CHILD_ICONS.checkSquare },
+      { href: "/tryout/daftar", label: "Daftar Try Out", icon: CHILD_ICONS.filePlus },
+      { href: "/tryout/hasil", label: "Cek Hasil Try Out", icon: CHILD_ICONS.award },
+    ],
+  },
 ] satisfies NavItem[];
 
 const menuPanelClass =
@@ -34,7 +126,7 @@ const menuPanelClass =
 
 export default function Navbar() {
   const pathname = usePathname();
-  if (pathname === "/konsentrasi/daftar" || pathname.startsWith("/admin")) return null;
+  if (pathname === "/konsentrasi/daftar" || pathname === "/konsentrasi/[id]" || pathname.startsWith("/admin")) return null;
   const isExperimentalPage = pathname === "/experimental" || pathname === "/experimental/";
   return <Navigation key={pathname} isExperimentalPage={isExperimentalPage} />;
 }
@@ -42,7 +134,7 @@ export default function Navbar() {
 function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
   const [isVisible, setIsVisible] = useState(!isExperimentalPage);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isProgramMenuOpen, setIsProgramMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isExperimentalPage) return;
@@ -61,7 +153,7 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
 
   const closeMenus = () => {
     setIsMenuOpen(false);
-    setIsProgramMenuOpen(false);
+    setOpenDropdown(null);
   };
 
   return (
@@ -93,21 +185,22 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
           />
         </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
+        {/* Desktop */}
+        <div className="hidden items-center gap-6 md:flex">
           {navItems.map((item) =>
             item.children ? (
-              <div key={item.label} className="relative">
+              <div key={item.href} className="relative">
                 <button
                   type="button"
-                  aria-expanded={isProgramMenuOpen}
-                  aria-controls="desktop-program-menu"
-                  onClick={() => setIsProgramMenuOpen((open) => !open)}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-white/90 transition hover:text-white"
+                  aria-expanded={openDropdown === item.href}
+                  onClick={() => setOpenDropdown((current) => (current === item.href ? null : item.href))}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition hover:text-white"
                 >
-                  {item.label}
+                  {item.icon}
+                  <span>{item.label}</span>
                   <svg
                     aria-hidden="true"
-                    className={`size-4 transition-transform ${isProgramMenuOpen ? "rotate-180" : ""}`}
+                    className={`size-4 transition-transform ${openDropdown === item.href ? "rotate-180" : ""}`}
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -116,19 +209,17 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
                     <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
-                {isProgramMenuOpen && (
-                  <div
-                    id="desktop-program-menu"
-                    className={`absolute left-0 top-full z-10 mt-4 min-w-56 ${menuPanelClass}`}
-                  >
+                {openDropdown === item.href && (
+                  <div className={`absolute left-0 top-full z-10 mt-4 min-w-56 ${menuPanelClass}`}>
                     {item.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
-                        onClick={() => setIsProgramMenuOpen(false)}
-                        className="block rounded-lg px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white"
+                        onClick={() => setOpenDropdown(null)}
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white"
                       >
-                        {child.label}
+                        {child.icon}
+                        <span>{child.label}</span>
                       </Link>
                     ))}
                   </div>
@@ -138,26 +229,15 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-white/90 transition hover:text-white"
+                onClick={closeMenus}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition hover:text-white"
               >
-                {item.label}
+                {item.icon}
+                <span>{item.label}</span>
               </Link>
             ),
           )}
-          <Link
-            href="#daftar"
-            className="rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
-          >
-            Log In
-          </Link>
         </div>
-
-        <Link
-          href="#daftar"
-          className="ml-auto mr-3 rounded-md border border-white/35 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/15 md:hidden"
-        >
-          Log In
-        </Link>
 
         <button
           type="button"
@@ -166,7 +246,7 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
           aria-controls="mobile-navigation"
           onClick={() => {
             setIsMenuOpen((open) => !open);
-            setIsProgramMenuOpen(false);
+            setOpenDropdown(null);
           }}
           className="inline-flex size-7 flex-col items-center justify-center gap-[4px] md:hidden"
         >
@@ -175,6 +255,7 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
           <span className="h-[2px] w-[25px] rounded-full bg-white" />
         </button>
 
+        {/* Mobile */}
         {isMenuOpen && (
           <div
             id="mobile-navigation"
@@ -182,18 +263,20 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
           >
             {navItems.map((item) =>
               item.children ? (
-                <div key={item.label}>
+                <div key={item.href}>
                   <button
                     type="button"
-                    aria-expanded={isProgramMenuOpen}
-                    aria-controls="mobile-program-menu"
-                    onClick={() => setIsProgramMenuOpen((open) => !open)}
+                    aria-expanded={openDropdown === item.href}
+                    onClick={() => setOpenDropdown((current) => (current === item.href ? null : item.href))}
                     className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium text-white/90 transition hover:bg-white/10"
                   >
-                    {item.label}
+                    <span className="inline-flex items-center gap-2">
+                      {item.icon}
+                      {item.label}
+                    </span>
                     <svg
                       aria-hidden="true"
-                      className={`size-4 transition-transform ${isProgramMenuOpen ? "rotate-180" : ""}`}
+                      className={`size-4 transition-transform ${openDropdown === item.href ? "rotate-180" : ""}`}
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -202,16 +285,17 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
                       <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
                     </svg>
                   </button>
-                  {isProgramMenuOpen && (
-                    <div id="mobile-program-menu" className="ml-3 flex flex-col border-l border-white/20 pl-2">
+                  {openDropdown === item.href && (
+                    <div className="ml-3 flex flex-col border-l border-white/20 pl-2">
                       {item.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
                           onClick={closeMenus}
-                          className="rounded-lg px-3 py-2 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
                         >
-                          {child.label}
+                          {child.icon}
+                          <span>{child.label}</span>
                         </Link>
                       ))}
                     </div>
@@ -222,8 +306,9 @@ function Navigation({ isExperimentalPage }: { isExperimentalPage: boolean }) {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenus}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
                 >
+                  {item.icon}
                   {item.label}
                 </Link>
               ),

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Poppins, Alex_Brush, Fraunces, Montserrat, Geist } from "next/font/google";
 import localfont from "next/font/local";
 import "./globals.css";
-import Navbar from "./component/navbar";
-import Footer from "./Footer";
+import SiteChrome from "./component/site-chrome";
 import { cn } from "@/lib/utils";
 import FloatingContact from "./component/FloatingContact";
 
@@ -72,10 +71,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", poppins.variable, kastemo.variable, mileast.variable, alex_brush.variable, montserrat.variable, fraunces.variable, arexa.variable, "font-sans", geist.variable)}
     >
       <body className="">
-        <Navbar />
-        {children}
+        <SiteChrome>
+          {children}
+        </SiteChrome>
         <FloatingContact />
-        <Footer />
       </body>
     </html>
   );

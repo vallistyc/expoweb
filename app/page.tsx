@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Hero from "./section/Hero";
+import QuickAccess from "./section/QuickAccess";
 import About from "./section/About";
 import Universities from "./section/Universities";
 import Pemateri from "./section/Pemateri";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <main className="bg-black">
         <Hero />
+        <QuickAccess />
         <About />
         <Suspense fallback={<UniversitiesLoading />}>
           <Universities />

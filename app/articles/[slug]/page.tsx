@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createSupabaseServerClient } from "../../lib/supabase-server";
+import sanitizeHtml from "sanitize-html";
 
 type Article = {
     id: string;
@@ -71,7 +72,19 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         month: "long",
         year: "numeric",
     }).format(new Date(article.published_at));
-    const formattedContent = article.content?.replace(/\\n|\/n/g, "\n");
+    const rawContent = article.content ?? "";
+    const isHtml = rawContent.includes("<");
+    const cleanHtml = isHtml
+      ? sanitizeHtml(rawContent, {
+          allowedTags: ["p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "b", "i", "u", "a", "blockquote", "img", "br", "hr"],
+          allowedAttributes: { a: ["href", "target", "rel"], img: ["src", "alt", "title"] },
+          allowedSchemes: ["http", "https"],
+          transformTags: { a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer", target: "_blank" }) },
+        })
+      : null;
+    const legacyParas = !isHtml && rawContent
+      ? rawContent.replace(/\\n|\/n/g, "\n").split(/\n+/).map((s) => s.trim()).filter(Boolean)
+      : [];
 
     return (
         <main className="min-h-screen bg-[#080808] px-5 pb-20 pt-32 text-white sm:px-8 lg:px-12">
@@ -101,11 +114,29 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                     />
                 </div>
 
-                <div className="mx-auto mt-10 max-w-3xl border-l-2 border-[#EEC57A] pl-6 text-lg leading-8 text-white/70">
-                    <p className="whitespace-pre-line">
-                        {formattedContent || "Informasi lengkap mengenai artikel ini akan segera tersedia."}
-                    </p>
+                <div className="article-body mx-auto mt-10 max-w-3xl border-l-2 border-[#EEC57A] pl-6 text-lg leading-8 text-white/70">
+                    {cleanHtml ? (
+                        <div dangerouslySetInnerHTML={{ __html: cleanHtml }} />
+                    ) : legacyParas.length > 0 ? (
+                        legacyParas.map((para, i) => <p key={i}>{para}</p>)
+                    ) : (
+                        <p>Informasi lengkap mengenai artikel ini akan segera tersedia.</p>
+                    )}
                 </div>
+
+                <style>{`
+                    .article-body h2{font-size:1.6rem;font-weight:700;color:#fff;margin:1.25rem 0 .6rem}
+                    .article-body h3{font-size:1.3rem;font-weight:700;color:#fff;margin:1rem 0 .5rem}
+                    .article-body h4{font-size:1.1rem;font-weight:700;color:#fff;margin:.9rem 0 .4rem}
+                    .article-body p{margin:.75rem 0}
+                    .article-body ul{list-style:disc;padding-left:1.5rem;margin:.75rem 0}
+                    .article-body ol{list-style:decimal;padding-left:1.5rem;margin:.75rem 0}
+                    .article-body li{margin:.25rem 0}
+                    .article-body a{color:#EEC57A;text-decoration:underline}
+                    .article-body blockquote{border-left:3px solid #EEC57A;padding-left:1rem;margin:1rem 0;color:rgba(255,255,255,.6)}
+                    .article-body img{max-width:100%;height:auto;border-radius:.75rem;margin:1rem 0}
+                    .article-body hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:1.5rem 0}
+                `}</style>
             </article>
         </main>
     );
