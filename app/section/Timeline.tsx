@@ -83,7 +83,7 @@ export default function Timeline() {
                   <span className="absolute left-4 top-8 z-10 size-2.5 -translate-x-1/2 rounded-full bg-[#EEC57A] shadow-[0_0_0_5px_#000,0_0_18px_#EEC57A] md:left-0 md:top-1/2 md:translate-x-[-50%] md:-translate-y-1/2" />
                 )}
                 <div className="w-full border border-[#EEC57A]/30 bg-[#160602] px-5 py-5 transition-colors hover:border-[#EEC57A]">
-                  <h3 className="font-kastemo text-2xl text-[#EEC57A]">
+                  <h3 className="font-poppins text-2xl font-bold text-[#EEC57A]">
                     {item.date}
                   </h3>
                   <ul className="mt-4 space-y-3">

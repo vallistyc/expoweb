@@ -46,7 +46,16 @@ export default async function Pemateri() {
     const items: CarouselItem[] = ((data ?? []) as PemateriRow[]).flatMap((row) => {
         const src = resolveFotoSrc(row.foto);
         return src
-            ? [{ id: row.id_pemateri, src, alt: row.nama_pemateri }]
+            ? [
+                  {
+                      id: row.id_pemateri,
+                      src,
+                      alt: row.nama_pemateri,
+                      nama: row.nama_pemateri,
+                      jenis: row.jenis,
+                      uraian: row.uraian,
+                  },
+              ]
             : [];
     });
 

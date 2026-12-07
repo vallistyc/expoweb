@@ -28,7 +28,9 @@ export default function Home() {
           <Timeline />
         </div>
         <div id="faq">
-          <FAQ />
+          <Suspense fallback={<FaqLoading />}>
+            <FAQ />
+          </Suspense>
         </div>
       </main>
     </>
@@ -53,6 +55,13 @@ function LembagaLoading() {
   return (
     <section className="flex min-h-32 items-center justify-center bg-black">
       <p className="text-[#EEC57A]">Memuat daftar lembaga...</p>
+    </section>
+  );
+}
+function FaqLoading() {
+  return (
+    <section className="flex min-h-32 items-center justify-center bg-[#f4ecdc]">
+      <p className="text-[#9b5c31]">Memuat FAQ...</p>
     </section>
   );
 }

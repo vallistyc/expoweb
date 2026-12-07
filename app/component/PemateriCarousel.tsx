@@ -7,6 +7,9 @@ export type CarouselItem = {
   id: number | string;
   src: string;
   alt: string;
+  nama?: string;
+  jenis?: string;
+  uraian?: string;
 };
 
 type PemateriCarouselProps = {
@@ -87,6 +90,9 @@ export default function PemateriCarousel({
   const startX = useRef<number | null>(null);
   const didSwipe = useRef(false);
 
+  // Detail pemateri yang sedang dibuka lewat klik card tengah.
+  const [detail, setDetail] = useState<CarouselItem | null>(null);
+
   // Lebar card dihitung dari lebar panggung, supaya card samping selalu muat
   const stageRef = useRef<HTMLDivElement>(null);
   const [cardWidth, setCardWidth] = useState(MAX_CARD_WIDTH);
@@ -106,6 +112,16 @@ export default function PemateriCarousel({
     observer.observe(el);
     return () => observer.disconnect();
   }, [total]);
+
+  // Tutup modal dengan Esc saat terbuka.
+  useEffect(() => {
+    if (!detail) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setDetail(null);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [detail]);
 
   if (total === 0) {
     return <p className={`text-center ${ui.empty}`}>Belum ada pemateri.</p>;
@@ -224,7 +240,9 @@ export default function PemateriCarousel({
                   didSwipe.current = false;
                   return;
                 }
-                if (isSide) {
+                if (isActive) {
+                  setDetail(item);
+                } else if (isSide) {
                   if (offset > 0) next();
                   else prev();
                 }
@@ -241,7 +259,7 @@ export default function PemateriCarousel({
                 // Perubahan ukuran saat layar di-resize terjadi langsung.
                 "transition-[transform,opacity,filter] duration-500 ease-out motion-reduce:transition-none",
                 isActive
-                  ? "opacity-100"
+                  ? "cursor-pointer opacity-100"
                   : isSide
                     ? "cursor-pointer grayscale"
                     : "pointer-events-none opacity-0 grayscale",
@@ -258,6 +276,13 @@ export default function PemateriCarousel({
                   isActive ? "drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]" : "",
                 ].join(" ")}
               />
+              {isActive && item.uraian && item.uraian.trim() && (
+                <span className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
+                  <span className="animate-pulse rounded-full bg-[#EEC57A] px-3 py-1 font-montserrat text-xs font-bold text-[#1E1608] shadow-lg">
+                    Klik untuk detail
+                  </span>
+                </span>
+              )}
             </div>
           );
         })}
@@ -305,6 +330,52 @@ export default function PemateriCarousel({
               →
             </button>
           )}
+        </div>
+      )}
+
+      {detail && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Detail pemateri ${detail.nama ?? detail.alt}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          onClick={() => setDetail(null)}
+        >
+          <div
+            className="relative max-h-[85vh] w-full max-w-md overflow-y-auto border border-[#EEC57A]/40 bg-[#160602] text-[#EEC57A] shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setDetail(null)}
+              aria-label="Tutup"
+              className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full border border-[#EEC57A]/40 bg-black/40 text-lg text-[#EEC57A] transition-colors hover:bg-[#EEC57A] hover:text-black"
+            >
+              ×
+            </button>
+            <div className="mx-auto mt-6 aspect-[5/7] w-40 overflow-hidden">
+              <Image
+                src={detail.src}
+                alt={detail.alt}
+                width={320}
+                height={448}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div className="p-6 pt-4">
+              {detail.jenis && detail.jenis.trim() && (
+                <p className="text-center font-mileast text-xs uppercase tracking-[0.2em] text-[#EEC57A]/70">
+                  {detail.jenis}
+                </p>
+              )}
+              <h3 className="mt-1 text-center font-kastemo text-2xl text-[#EEC57A]">
+                {detail.nama ?? detail.alt}
+              </h3>
+              <p className="mt-4 whitespace-pre-line text-center font-montserrat text-sm leading-relaxed text-white/85">
+                {detail.uraian?.trim() || "Belum ada uraian untuk pemateri ini."}
+              </p>
+            </div>
+          </div>
         </div>
       )}
     </section>

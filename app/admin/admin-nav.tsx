@@ -33,6 +33,7 @@ const MENUS: NavMenu[] = [
       { href: '/admin/konten/pemateri', label: 'Pemateri' },
       { href: '/admin/konten/universitas', label: 'Universitas' },
       { href: '/admin/konten/lembaga', label: 'Lembaga' },
+      { href: '/admin/konten/faq', label: 'FAQ' },
     ],
   },
 ]
