@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createSupabaseServerClient } from "../../lib/supabase-server";
 
+export const instant = false;
+
 type Program = {
     id: string;
     nama: string;

@@ -1,6 +1,8 @@
 import ArticleCard from "./ArticleCard";
 import {createSupabaseServerClient} from "../lib/supabase-server";
 
+export const instant = false;
+
 type Articles = {
     id: string
     title: string

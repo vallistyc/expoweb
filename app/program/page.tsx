@@ -1,6 +1,8 @@
 import {createSupabaseServerClient} from "../lib/supabase-server";
 import ProgramCard from "./ProgramCard";
 
+export const instant = false;
+
 type Program = {
     id: string
     nama: string
