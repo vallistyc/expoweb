@@ -385,22 +385,22 @@
   .land--4 {
     --land-x: 0%;
     --land-y: -8%;
-    --land-w: 100%;
+    --land-w: 90%;
   }
   .land--3 {
     --land-x: 0%;
     --land-y: -8%;
-    --land-w: 100%;
+    --land-w: 90%;
   }
   .land--2 {
     --land-x: 0%;
     --land-y: -8%;
-    --land-w: 100%;
+    --land-w: 90%;
   }
   .land--1 {
     --land-x: 0%;
     --land-y: -8%;
-    --land-w: 100%;
+    --land-w: 90%;
   }
 }
 @media (min-width: 1280px) {
@@ -413,6 +413,10 @@
   .rock {
     width: 32%;
     max-width: 24rem;
+  }
+  /* SETEL: bangunan sedikit lebih kecil di layar sangat lebar */
+  .land--4, .land--3, .land--2, .land--1 {
+    --land-w: 85%;
   }
 }
 
